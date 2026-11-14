@@ -7,7 +7,7 @@ Click a preview to download the **MP4**. The previews are GIFs at a lower frame 
 **Common setup:** one NVIDIA RTX 6000 Ada (48 GB) with 62 GB of system RAM on RunPod, Forge Neo `neo 2.32` (`a31a8ba0`), 24 FPS. Model files: [PAN2_int8_convrot_full](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/diffusion_models/PAN2_int8_convrot_full.safetensors), [PAN2_qwen3_5_int8_convrot](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/text_encoders/PAN2_qwen3_5_int8_convrot.safetensors) and [PAN2_vae_fp16](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/vae/PAN2_vae_fp16.safetensors). Euler, Simple, 50 steps, CFG 2.5, Shift 9, seed 123, and the negative prompt left empty (the released one is used). Times are the full request through Forge's API, with the model already loaded unless noted.
 
 > [!NOTE]
-> These clips were made with the extension at `806c20a` plus a fix that is **not released yet**: without it, Forge draws the noise for an image VAE and the clip comes out at twice the width and height that were asked for (and about four times slower).
+> These clips were made with the code of [v0.1.0](https://github.com/eduardoabreu81/pan2-forge-neo/releases/tag/v0.1.0).
 
 ## Contents
 
