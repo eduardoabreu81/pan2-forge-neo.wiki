@@ -110,5 +110,5 @@ PAN 2 was trained on structured descriptions with seven keys, in this order: `vi
 - **One shot.** The whole clip is one uninterrupted take; events are phases of it, never cuts.
 - **Camera tags** come from a fixed list: `static`, `pan_left`, `pan_right`, `tilt_up`, `tilt_down`, `track_left`, `track_right`, `dolly_forward`, `dolly_backward`, `dolly_up`, `dolly_down`, `zoom_in`, `zoom_out`, `roll_clockwise`, `roll_counterclockwise`, `unstable`. Combine motions that go together in one segment (`track_right` + `pan_right`); `static` goes alone.
 - **Subject IDs** (`<|Subject1|>`...) appear only in `subjects_lifecycle` and at the start of each action; the descriptions use plain words.
-- **Every subject needs an action** for the whole clip, or it may leave the picture (see the dog above).
+- **Give every subject an action** for the whole clip, or it may leave the picture (see the dog above).
 - **Times** cover the clip from 0 to its length with no gaps; 121 frames are 5 seconds, 193 are 8, 241 are 10.
