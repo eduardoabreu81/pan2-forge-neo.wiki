@@ -13,8 +13,9 @@ Generate **videos of up to 20 seconds** with [PAN 2](https://huggingface.co/IFM/
 
 | | |
 | --- | --- |
-| Install it | The [README](https://github.com/eduardoabreu81/pan2-forge-neo#-installation): the extension, the three model files and the **pan2** preset |
+| Install it | The [README](https://github.com/eduardoabreu81/pan2-forge-neo#-installation): the extension, the three model files and the **PAN 2** UI preset (**pan2** on an older Forge Neo) |
 | See what it can do | [Examples](Examples): a story with camera moves, a side-by-side with MiniMax H3, the trained size |
 | Write a description | [Writing the description](Examples#writing-the-description) |
+| How long it takes, what it needs | [Performance and Memory](Performance-and-Memory): time per step at each size, VRAM, INT8 or NVFP4 |
 
 [Repository and README](https://github.com/eduardoabreu81/pan2-forge-neo) · [Report a problem or suggest a feature](https://github.com/eduardoabreu81/pan2-forge-neo/issues)
