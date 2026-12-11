@@ -27,6 +27,10 @@ Four events and six camera segments in one continuous shot: the skater drops in 
 
 The dog leaves the picture during the air, where the description gives it no action between 4.5 and 6.5 seconds, and comes back at the end as the same dog, blue collar and all: PAN 2 keeps track of it while it is out of view. To keep a subject on screen the whole time, give it an action in every event.
 
+![Eight frames from the clip: the skater in the bowl and in the air with no dog in view, then rolling out with her arms up as the dog runs to her](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/skatepark-dog-frames.jpg)
+
+*Frames from the clip, left to right and top to bottom: no dog during the air, then the same border collie running into the bowl at the end.*
+
 | Model | Size | Frames | Steps | CFG | Shift | Seed | Time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | INT8 | 832×480 | 193 (8 s) | 50 | 2.5 | 9 | 123 | 844.6 s (13.7 s/step), model switched in |
