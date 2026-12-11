@@ -7,7 +7,7 @@ Generate **videos of up to 20 seconds** with [PAN 2](https://huggingface.co/IFM/
 *Four events and six camera moves in one continuous shot, from one PAN 2 description ([how](Examples#a-story-with-camera-moves-skatepark-8-seconds)).*
 
 > [!IMPORTANT]
-> **Work in progress - version 0.1.0.** Checked on an NVIDIA RTX 6000 Ada (48 GB) with 62 GB of system RAM. PAN 2 is a 29-billion-parameter model: plan for a large graphics card and plenty of system RAM.
+> **Work in progress - version 0.2.0.** Checked on an NVIDIA RTX 6000 Ada (48 GB) with 62 GB of system RAM. PAN 2 is a 29-billion-parameter model: plan for a large graphics card and plenty of system RAM.
 
 ## Where to start
 
