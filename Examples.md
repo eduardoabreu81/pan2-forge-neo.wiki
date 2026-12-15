@@ -1,21 +1,71 @@
 # Examples
 
-Every clip on this page was generated **inside Forge Neo** by this extension, from text, with the **pan2** preset's recipe. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files as Forge saved them. PAN 2 makes video only, so the clips are silent.
+Every clip on this page was made with this extension: the first two with **FastPAN2 on reForge**, the others with **PAN 2 inside Forge Neo**, from text, with the **pan2** preset's recipe. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files as the WebUI made them. PAN 2 makes video only, so the clips are silent.
 
 Click a preview to download the **MP4**. The previews are GIFs at a lower frame rate and size.
 
-**Common setup:** one NVIDIA RTX 6000 Ada (48 GB) with 62 GB of system RAM on RunPod, Forge Neo `neo 2.32` (`a31a8ba0`), 24 FPS. Model files: [PAN2_int8_convrot_full](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/diffusion_models/PAN2_int8_convrot_full.safetensors), [PAN2_qwen3_5_int8_convrot](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/text_encoders/PAN2_qwen3_5_int8_convrot.safetensors) and [PAN2_vae_fp16](https://huggingface.co/speedyrulz/PAN2-ComfyUI/blob/main/vae/PAN2_vae_fp16.safetensors). Euler, Simple, 50 steps, CFG 2.5, Shift 9, seed 123, and the negative prompt left empty (the released one is used). Times are the full request through Forge's API, with the model already loaded unless noted.
+**Setup of the PAN 2 clips** (the FastPAN2 ones have their own below): one NVIDIA RTX 6000 Ada (48 GB) with 62 GB of system RAM on RunPod, Forge Neo `neo 2.32` (`a31a8ba0`), 24 FPS. Model files: `PAN2_int8_convrot_full`, `PAN2_qwen3_5_int8_convrot` and `PAN2_vae_fp16`, which are no longer on Hugging Face; today's are [Comfy-Org's](https://huggingface.co/Comfy-Org/PAN2). Euler, Simple, 50 steps, CFG 2.5, Shift 9, seed 123, and the negative prompt left empty (the released one is used). Times are the full request through Forge's API, with the model already loaded unless noted.
 
 > [!NOTE]
-> These clips were made with the code of [v0.1.0](https://github.com/eduardoabreu81/pan2-forge-neo/releases/tag/v0.1.0).
+> The PAN 2 clips were made with the code of [v0.1.0](https://github.com/eduardoabreu81/pan2-forge-neo/releases/tag/v0.1.0), the FastPAN2 ones with [v0.3.0](https://github.com/eduardoabreu81/pan2-forge-neo/releases/tag/v0.3.0).
 
 ## Contents
 
+- [FastPAN2 from a picture: basketball, 5 seconds](#fastpan2-from-a-picture-basketball-5-seconds)
+- [FastPAN2 from text: rooftop jump, 5 seconds](#fastpan2-from-text-rooftop-jump-5-seconds)
 - [A story with camera moves: skatepark, 8 seconds](#a-story-with-camera-moves-skatepark-8-seconds)
 - [Built on the Regional Boxes timeline: busker and dancer, 5 seconds](#built-on-the-regional-boxes-timeline-busker-and-dancer-5-seconds)
 - [PAN 2 and MiniMax H3, same scene](#pan-2-and-minimax-h3-same-scene)
 - [Trained size: potter, 5 seconds](#trained-size-potter-5-seconds)
 - [Writing the description](#writing-the-description)
+
+---
+
+## FastPAN2 from a picture: basketball, 5 seconds
+
+[![A young man runs to the hoop on an outdoor court at sunset, dunks, and the ball drops through the net](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/basketball-5s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/basketball-5s.mp4)
+
+The clip starts from a picture: the player from head to shoes, the ball in his hands and the whole hoop are already in it, so nothing has to appear on the way. From the same description without a picture, the player came in from under the frame and the ball showed up with him.
+
+![The picture given as the first frame: the player on the left with the ball, the hoop on the right](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/basketball-first-frame.jpg)
+
+*The first frame, made with [Ming-Image](https://github.com/eduardoabreu81/ming-image-forge-neo) on the same reForge, then put in the **First frame** field.*
+
+Six clips were made, with two pictures and three seeds each; in several the ball passed outside the net. With 8 steps a clip takes under a minute, so trying a few seeds is cheap.
+
+| Model | Size | Frames | Steps | CFG | Seed | Time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| FastPAN2, INT8 | 832×480 | 121 (5 s) | 8 | 1 | 31 | about 45 s with the model loaded (A40, reForge) |
+
+<details>
+<summary>Description</summary>
+
+```json
+{"video_style": "realistic live-action sports footage, one continuous shot, natural speed", "lighting": "warm low sun at sunset, clear sky", "perspective_view": "wide side view of an outdoor court, the whole player from head to shoes and the whole hoop always in frame", "subjects_lifecycle": [{"subject_id": "<|Subject1|>", "display_name": "player", "subject_attribute": "a tall young man in his early twenties in a white sleeveless jersey, orange shorts and white sneakers"}], "init_frame_visual_description": "Side view of an outdoor court at sunset. On the left a player strides to the right with one orange basketball in both hands; on the right stands the whole hoop with its pole, white backboard, orange rim and white net.", "events": [{"event_index": 0, "time_range_sec": "0 to 2", "event_description": "He runs to the right toward the hoop in quick strides, keeping the ball in his hands.", "camera_motion": [{"time_range_sec": "0 to 2", "camera_motion": ["static"]}], "contained_actions": [{"time_range_sec": "0 to 2", "action": "<|Subject1|> runs fast to the hoop with the orange ball in his hands"}]}, {"event_index": 1, "time_range_sec": "2 to 3", "event_description": "He takes off from one foot, rises to the rim and dunks the ball down through it.", "camera_motion": [{"time_range_sec": "2 to 3", "camera_motion": ["static"]}], "contained_actions": [{"time_range_sec": "2 to 3", "action": "<|Subject1|> jumps high and dunks the orange ball down through the rim"}]}, {"event_index": 2, "time_range_sec": "3 to 5", "event_description": "The ball drops through the white net to the asphalt and bounces; he lands on his feet under the hoop.", "camera_motion": [{"time_range_sec": "3 to 5", "camera_motion": ["static"]}], "contained_actions": [{"time_range_sec": "3 to 5", "action": "<|Subject1|> lands on both feet under the hoop"}]}], "quality": {"video_quality": "sharp natural detail, fast motion kept clear", "text_logos_overlays": null, "artifacts": null}}
+```
+
+</details>
+
+---
+
+## FastPAN2 from text: rooftop jump, 5 seconds
+
+[![A woman in a yellow tank top runs across a rooftop, jumps the gap to the next one, lands and keeps running](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/rooftop-5s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/pan2-forge-neo/media/rooftop-5s.mp4)
+
+From text only. The description asks for a side view with the runner's feet always in the picture and says where she lands: a first version, filmed from behind, never showed the second roof and looked like a jump off the building. With the same description another seed came out with a shaky camera, as if filmed on the run.
+
+| Model | Size | Frames | Steps | CFG | Seed | Time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| FastPAN2, INT8 | 832×480 | 121 (5 s) | 8 | 1 | 13 | about 45 s with the model loaded (A40, reForge) |
+
+<details>
+<summary>Description</summary>
+
+```json
+{"video_style": "realistic live-action sports footage, one continuous shot, natural speed", "lighting": "clear early morning light over a city, soft blue haze", "perspective_view": "wide side view, level with the rooftops, the runner's whole body and feet always in frame", "subjects_lifecycle": [{"subject_id": "<|Subject1|>", "display_name": "runner", "subject_attribute": "a woman in her twenties with a blond ponytail, a yellow tank top, gray joggers and white running shoes"}], "init_frame_visual_description": "Side view of two flat concrete rooftops of the same height with a narrow gap between them. A woman runs to the right on the left rooftop, her shoes on the concrete; the right rooftop is close and clearly visible.", "events": [{"event_index": 0, "time_range_sec": "0 to 2", "event_description": "She runs to the right across the left rooftop, her feet hitting the concrete.", "camera_motion": [{"time_range_sec": "0 to 2", "camera_motion": ["track_right"]}], "contained_actions": [{"time_range_sec": "0 to 2", "action": "<|Subject1|> runs with long strides on the rooftop"}]}, {"event_index": 1, "time_range_sec": "2 to 3", "event_description": "She jumps across the narrow gap.", "camera_motion": [{"time_range_sec": "2 to 3", "camera_motion": ["track_right"]}], "contained_actions": [{"time_range_sec": "2 to 3", "action": "<|Subject1|> jumps from the edge of the left rooftop, over the gap"}]}, {"event_index": 2, "time_range_sec": "3 to 5", "event_description": "She lands with both feet on the right rooftop, bends her knees and keeps running on it.", "camera_motion": [{"time_range_sec": "3 to 5", "camera_motion": ["track_right"]}], "contained_actions": [{"time_range_sec": "3 to 5", "action": "<|Subject1|> lands on the right rooftop and keeps running on its concrete"}]}], "quality": {"video_quality": "sharp natural detail, fast motion kept clear", "text_logos_overlays": null, "artifacts": null}}
+```
+
+</details>
 
 ---
 
@@ -139,4 +189,5 @@ PAN 2 was trained on structured descriptions with seven keys, in this order: `vi
 - **Camera tags** come from a fixed list: `static`, `pan_left`, `pan_right`, `tilt_up`, `tilt_down`, `track_left`, `track_right`, `dolly_forward`, `dolly_backward`, `dolly_up`, `dolly_down`, `zoom_in`, `zoom_out`, `roll_clockwise`, `roll_counterclockwise`, `unstable`. Combine motions that go together in one segment (`track_right` + `pan_right`); `static` goes alone.
 - **Subject IDs** (`<|Subject1|>`...) appear only in `subjects_lifecycle` and at the start of each action; the descriptions use plain words.
 - **Give every subject an action** for the whole clip, or it may leave the picture (see the dog above).
+- **Say what must stay in the picture** - the whole body, the ball, the place where someone lands - and, when it matters, start from a picture that already has it.
 - **Times** cover the clip from 0 to its length with no gaps; 121 frames are 5 seconds, 193 are 8, 241 are 10.
