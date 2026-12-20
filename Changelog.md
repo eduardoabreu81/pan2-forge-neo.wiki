@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/pan2-forge-neo/releases).
 
+## v0.3.1 - Off reForge's Verified List
+
+- **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
+
 ## v0.3.0 - FastPAN2 And reForge
 
 - **FastPAN2** - IFM's distilled PAN 2 makes a clip in **8 steps without CFG**, about 12 times fewer model passes than PAN 2. Pick its checkpoint and the **FastPAN 2** UI preset; it takes the same text encoder, VAE, prompts and first frame
